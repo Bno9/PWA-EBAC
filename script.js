@@ -1,3 +1,44 @@
+console.log("SCRIPT CARREGADO");
+
+console.log(
+    "beforeinstallprompt disponível:",
+    "onbeforeinstallprompt" in window
+);
+
+window.addEventListener('beforeinstallprompt', (event) => {
+    console.log("EVENTO DE INSTALAÇÃO DISPARADO!");
+});
+
+if('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/service-worker.js')
+    .then(function(registration) {
+        console.log('Service Worker registrado com sucesso:', registration);
+    })
+    .catch(function(error) {
+        console.log('Falha ao registrar o Service Worker:', error);
+    });
+}
+
+const botaoInstalar = document.getElementById('botaoInstalar');
+let deferredPrompt;
+
+window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    console.log('Evento beforeinstallprompt disparado');
+    botaoInstalar.style.display = 'block';
+});
+
+botaoInstalar.addEventListener('click', async () => {
+    if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        console.log(`Usuário escolheu: ${outcome}`);
+        deferredPrompt = null;
+        botaoInstalar.style.display = 'none';
+    }
+});
+
 const form = document.querySelector("#formEntrada");
 
 const entradas = JSON.parse(localStorage.getItem("entradas")) || [];

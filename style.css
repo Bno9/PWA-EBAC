@@ -125,6 +125,12 @@ form button {
     background-color: #b91c1c;
 }
 
+#botaoInstalar {
+    display: none;
+    margin: 20px auto;
+    background-color: #10b981;
+}
+
 /* Responsividade */
 @media (max-width: 600px) {
     body {
