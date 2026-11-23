@@ -1,10 +1,3 @@
-console.log("SCRIPT CARREGADO");
-
-console.log(
-    "beforeinstallprompt disponível:",
-    "onbeforeinstallprompt" in window
-);
-
 window.addEventListener('beforeinstallprompt', (event) => {
     console.log("EVENTO DE INSTALAÇÃO DISPARADO!");
 });
