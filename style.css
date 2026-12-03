@@ -1,13 +1,14 @@
-
 /* Reset básico */
-* {
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
 body {
-    font-family: Arial, sans-serif;
+    font-family: 'Roboto', Arial, sans-serif;
     background-color: #f4f5f7;
     color: #333;
     padding: 30px 20px;
@@ -21,8 +22,9 @@ body {
     margin: 0 auto 20px;
 }
 
-/* Container principal */
-h1, h2 {
+/* Títulos */
+h1,
+h2 {
     text-align: center;
     margin-bottom: 25px;
 }
@@ -32,15 +34,18 @@ h1 {
     font-size: 2rem;
 }
 
-/* Formulário */
-form {
-    background-color: white;
+/* Formulário e painel */
+form,
+#painelProdutividade {
+    background-color: #ffffff;
     max-width: 500px;
     margin: 0 auto 30px;
     padding: 25px;
     border-radius: 10px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
 
+form {
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -67,7 +72,7 @@ input:focus {
 /* Botões */
 button {
     background-color: #2563eb;
-    color: white;
+    color: #ffffff;
     border: none;
     padding: 12px 18px;
     border-radius: 6px;
@@ -84,13 +89,17 @@ form button {
     margin-top: 15px;
 }
 
-/* Botões de ação */
-#btnListar,
-#btnRemover {
+#btnListar {
     display: block;
     margin: 10px auto;
     max-width: 500px;
     width: 100%;
+}
+
+#botaoInstalar {
+    display: none;
+    margin: 20px auto;
+    background-color: #07583d;
 }
 
 /* Lista de entradas */
@@ -98,36 +107,34 @@ form button {
     max-width: 500px;
     margin: 20px auto;
     list-style: none;
-
     display: flex;
     flex-direction: column;
     gap: 15px;
 }
 
 #listaEntradas li {
-    background-color: white;
+    background-color: #ffffff;
     padding: 20px;
     border-radius: 8px;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
-
     display: flex;
     flex-direction: column;
     gap: 10px;
 }
 
-
-
-
-#listaEntradas h3 {
-
-    color: #2563eb;  
-
+#listaEntradas h3,
+#painelProdutividade h2 {
+    color: #2563eb;
 }
 
-#listaEntradas span {
-
+#listaEntradas span,
+#ultimasEntradas span {
     color: #000000;
     font-size: 0.9rem;
+}
+
+#ultimasEntradas span {
+    font-size: 0.85rem;
 }
 
 #listaEntradas button {
@@ -139,50 +146,10 @@ form button {
     background-color: #b91c1c;
 }
 
-#botaoInstalar {
-    display: none;
-    margin: 20px auto;
-    background-color: #07583d;
-}
-
-/* Responsividade */
-@media (max-width: 600px) {
-    body {
-        padding: 20px 12px;
-    }
-
-    h1 {
-        font-size: 1.7rem;
-    }
-
-    form {
-        padding: 18px;
-    }
-
-    #listaEntradas li {
-        padding: 15px;
-    }   
-
-    button {
-        width: 100%;
-    }    
-}
-
-body {
-    font-family: 'Roboto', sans-serif;
-}
-
+/* Painel de produtividade */
 #painelProdutividade {
-    max-width: 500px;
-    margin: 35px auto;
-    padding: 25px;
-    background-color: white;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-}
-
-#painelProdutividade h2 {
-    color: #2563eb;
+    margin-top: 35px;
+    margin-bottom: 35px;
 }
 
 .resumoCards {
@@ -258,14 +225,27 @@ body {
     border-radius: 6px;
 }
 
-#ultimasEntradas span {
-    font-size: 0.85rem;
-    color: #000000;
-}
-
+/* Responsividade */
 @media (max-width: 600px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    h1 {
+        font-size: 1.7rem;
+    }
+
+    form,
     #painelProdutividade {
         padding: 18px;
+    }
+
+    #listaEntradas li {
+        padding: 15px;
+    }
+
+    button {
+        width: 100%;
     }
 
     .resumoCards {

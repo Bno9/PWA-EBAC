@@ -5,6 +5,7 @@ const CACHE_URLS = [
     "/style.css",
     "/script.js",
     "/manifest.json",
+    "/lista-tarefa.avif",
     "/screenshots/screenshot1.png",
     "/icons/icon-192x192.png",
     "/icons/icon-512x512.png"
