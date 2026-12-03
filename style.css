@@ -13,6 +13,14 @@ body {
     padding: 30px 20px;
 }
 
+#imgLista {
+    display: block;
+    max-width: 300px;
+    width: 100%;
+    height: auto;
+    margin: 0 auto 20px;
+}
+
 /* Container principal */
 h1, h2 {
     text-align: center;
@@ -107,11 +115,17 @@ form button {
     gap: 10px;
 }
 
+
+
+
 #listaEntradas h3 {
-    color: #2563eb;
+
+    color: #2563eb;  
+
 }
 
 #listaEntradas span {
+
     color: #777;
     font-size: 0.9rem;
 }
@@ -147,9 +161,119 @@ form button {
 
     #listaEntradas li {
         padding: 15px;
-    }
+    }   
 
     button {
         width: 100%;
+    }    
+}
+
+
+
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap');
+
+body {
+    font-family: 'Roboto', sans-serif;
+}
+
+#painelProdutividade {
+    max-width: 500px;
+    margin: 35px auto;
+    padding: 25px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+#painelProdutividade h2 {
+    color: #2563eb;
+}
+
+.resumoCards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.cardResumo {
+    padding: 18px;
+    background-color: #f4f5f7;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.cardResumo h3 {
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.cardResumo p {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #2563eb;
+    margin-top: 10px;
+}
+
+.progressoContainer {
+    margin-bottom: 30px;
+}
+
+.progressoContainer h3,
+.ultimasTarefas h3 {
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.barraFundo {
+    width: 100%;
+    height: 18px;
+    background-color: #e5e7eb;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#barraProgresso {
+    width: 0%;
+    height: 100%;
+    background-color: #10b981;
+    transition: width 0.4s ease;
+}
+
+#porcentagemProgresso {
+    margin-top: 8px;
+    text-align: right;
+    color: #555;
+    font-size: 0.9rem;
+}
+
+#ultimasEntradas {
+    list-style: none;
+}
+
+#ultimasEntradas li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    margin-bottom: 10px;
+    background-color: #f4f5f7;
+    border-radius: 6px;
+}
+
+#ultimasEntradas span {
+    font-size: 0.85rem;
+    color: #777;
+}
+
+@media (max-width: 600px) {
+    #painelProdutividade {
+        padding: 18px;
+    }
+
+    .resumoCards {
+        grid-template-columns: 1fr 1fr;
     }
 }

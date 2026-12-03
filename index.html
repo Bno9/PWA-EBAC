@@ -12,6 +12,8 @@
 <body>
     <h1>PWA</h1>
 
+    <img id="imgLista" src="lista-tarefa.jpg" alt="Imagem lista de tarefas">
+
     <button id="botaoInstalar">Instalar App</button>
 
     <form id="formEntrada">
@@ -26,6 +28,40 @@
 
         <button type="submit">Adicionar entrada</button>
     </form>
+
+    <section id="painelProdutividade">
+        <h2>Painel de produtividade</h2>
+
+        <div class="resumoCards">
+            <div class="cardResumo">
+                <h3>Total de tarefas</h3>
+                <p id="totalTarefas">0</p>
+            </div>
+
+            <div class="cardResumo">
+                <h3>Concluídas</h3>
+                <p id="tarefasConcluidas">0</p>
+            </div>
+
+            <div class="cardResumo">
+                <h3>Pendentes</h3>
+                <p id="tarefasPendentes">0</p>
+            </div>
+        </div>
+
+        <div class="progressoContainer">
+            <h3>Progresso geral</h3>
+            <div class="barraFundo">
+                <div id="barraProgresso"></div>
+            </div>
+            <p id="porcentagemProgresso">0% concluído</p>
+        </div>
+
+        <div class="ultimasTarefas">
+            <h3>Últimas tarefas cadastradas</h3>
+            <ul id="ultimasEntradas"></ul>
+        </div>
+    </section>
 
     <button id="btnListar">Listar entradas</button>
 
