@@ -1,14 +1,14 @@
-const CACHE_APP = "PWA APPv/3"
+const CACHE_APP = "pwa-v4"
 const CACHE_URLS = [
     "/",
-    "/index.html",
-    "/style.css",
-    "/script.js",
+    "/dist/index.min.html",
+    "/dist/style.min.css",
+    "/dist/script.min.js",
     "/manifest.json",
     "/lista-tarefa.avif",
     "/screenshots/screenshot1.png",
     "/icons/icon-192x192.png",
-    "/icons/icon-512x512.png"
+    "/icons/icon-1254x1254.png"
 ]
 
 self.addEventListener("install", (event) => {

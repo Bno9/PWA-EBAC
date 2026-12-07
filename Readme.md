@@ -6,10 +6,10 @@ Aplicativo web progressivo (PWA) de gerenciamento de tarefas e painel de produti
 
 
 - **Entrega de imagem:** ~29 KiB no relatório inicial
-- **Bloqueio de renderização e dependnecy tree:** *Render blocking requests* (570 ms estimados), *Network dependency tree*, carregamento de fonte via `@import` e regras CSS duplicadas ou sem uso.
+- **Bloqueio de renderização e dependnecy tree:** *Render blocking requests* (570 ms estimados), *Network dependency tree*, carregamento de fonte via @import e regras CSS duplicadas ou sem uso
 - **Diagnósticos (bfcache):** *Page prevented back/forward cache restoration* 
-- **Acessibilidade:** contraste insuficiente em elementos de texto secundário.
-- **SEO:** ausência de meta tags descritivas relevantes na página.
+- **Acessibilidade:** contraste insuficiente em elementos de texto secundário
+- **SEO:** ausência de meta tags descritivas relevantes na página
 
 
 
@@ -22,3 +22,16 @@ Aplicativo web progressivo (PWA) de gerenciamento de tarefas e painel de produti
 - **JavaScript e Service Worker:** removido ouvinte duplicado de beforeinstallprompt
 - **Minificação:** geradas versões minificadas de HTML, CSS e JS, reduzindo o peso transferido e eliminando os alertas correspondentes no Lighthouse.
 - **Remoção da fonte externa:** removida a dependência externa de fonte 
+
+## Principais mudanças que mais contribuíram para a melhora
+A conversão da imagem principal para `.avif` com redução de cerca de 85% no tamanho, a remoção da fonte externa e a entrega dos arquivos minificados com caminhos e cache do service worker corrigidos (sem erros 404) foram as mudanças que mais contribuíram para reduzir o peso transferido e melhorar o carregamento da página.
+
+## Resultados (Antes vs. Depois)
+Relatórios gerados com as mesmas configurações no Lighthouse:
+
+| Métrica | Antes | Depois | Observações |
+| :--- | :--- | :--- | :--- |
+| Performance | 100 | 100 | Imagem em .avif, minificação e remoção de fonte externa |
+| Accessibility | 93 | 100 | Ajuste de contraste aplicado |
+| Best Practices | 100 | 100 | Caminhos corrigidos e service worker sem erro 404 |
+| SEO | 91 | 100 | Meta tags adicionadas |
