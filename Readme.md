@@ -48,6 +48,9 @@ Os valores de métricas e tempos foram obtidos diretamente nas auditorias do Lig
 | SEO | 91 | 100 | Meta tags adicionadas |
 
 ### Ganhos mensuráveis em tamanho e carregamento
-- **Imagem principal:** convertida para `.avif` (redução de cerca de 85% em relação ao arquivo original) e ajustada para `300x300`.
-- **Arquivos minificados (`dist/`):** HTML, CSS e JS minificados para reduzir o peso transferido em relação aos arquivos originais.
+- **Imagem principal:** `./lista-tarefa.avif` com `4,9K` (~24 KiB em relação aos ~29 KiB apontados no relatório inicial) e dimensões `300x300`.
+- **Arquivos minificados (`dist/`):**
+  - HTML: `index.html` (`2,3K`) → `dist/index.min.html` (`1,8K`)
+  - CSS: `style.css` (`3,9K`) → `dist/style.min.css` (`2,7K`)
+  - JS: `script.js` (`4,3K`) → `dist/script.min.js` (`3,2K`)
 - **Latência e requisições:** sem erros 404, sem fonte externa bloqueante e entrega estável dos recursos do PWA.
